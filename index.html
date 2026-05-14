@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Meta tags essenciais -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio profissional moderno e responsivo de desenvolvimento web. Conheça meus projetos, habilidades e experiência.">
+    <meta name="keywords" content="web developer, portfolio, frontend, javascript, html, css, design, desenvolvedor">
+    <meta name="author" content="Marcelo Kneip">
+    <meta name="theme-color" content="#0a0a0a">
+    
+    <!-- Open Graph para redes sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Marcelo Kneip | Portfólio Profissional">
+    <meta property="og:description" content="Portfólio moderno com projetos, habilidades e experiência profissional em desenvolvimento web.">
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect fill='%230a0a0a' width='1200' height='630'/%3E%3Crect fill='%237C3AED' x='100' y='100' width='200' height='200'/%3E%3C/svg%3E">
+    <meta property="og:url" content="https://seu-portfolio.com">
+    
+    <!-- Schema.org markup para Person -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Marcelo Kneip",
+        "jobTitle": "Estudante",
+        "url": "https://seu-portfolio.com",
+        "sameAs": [
+            "https://github.com",
+            "https://linkedin.com",
+            "https://twitter.com"
+        ],
+        "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Ccircle fill='%237C3AED' cx='150' cy='150' r='150'/%3E%3C/svg%3E"
+    }
+    </script>
+    
+    <!-- Favicon inline em SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%237C3AED' width='100' height='100'/%3E%3Ctext x='50' y='60' font-size='60' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+    
+    <title>Marcelo Kneip | Portfólio Profissional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ========================
+         HEADER COM NAVEGAÇÃO
+         ======================== -->
+    <header class="header" id="header" aria-label="Cabeçalho do site">
+        <div class="header__container">
+            <div class="logo" aria-label="Logo do portfólio">
+                <img src="/images/Assinatura.png" alt="Logotipo do portfólio" class="logo__image" loading="lazy" />
+                <span>Portfólio</span>
+            </div>
+
+            <!-- Menu navegação -->
+            <nav class="nav" id="nav" aria-label="Navegação principal">
+                <ul class="nav__list">
+                    <li><a href="#hero" class="nav__link" data-section="hero">Início</a></li>
+                    <li><a href="#about" class="nav__link" data-section="about">Sobre</a></li>
+                    <li><a href="#projects" class="nav__link" data-section="projects">Projetos</a></li>
+                    <li><a href="#formation" class="nav__link" data-section="formation">Formação</a></li>
+                    <li><a href="#objectives" class="nav__link" data-section="objectives">Objetivos</a></li>
+                    <li><a href="#contact" class="nav__link" data-section="contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <!-- Controles header -->
+            <div class="header__controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Alternar modo claro/escuro" title="Alternar tema">
+                    <svg class="theme-toggle__icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="theme-toggle__icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+
+                <!-- Menu hambúrguer -->
+                <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+                    <span class="hamburger__line"></span>
+                    <span class="hamburger__line"></span>
+                    <span class="hamburger__line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================
+         SEÇÃO HERO
+         ======================== -->
+    <main>
+        <section class="hero" id="hero" aria-label="Seção inicial do portfólio">
+            <!-- Canvas para partículas -->
+            <canvas id="particleCanvas" class="hero__canvas" width="800" height="600"></canvas>
+
+            <div class="hero__container">
+                <div class="hero__content">
+                    <h1 class="hero__title">
+                        <span class="hero__name">Marcelo Kneip</span>
+                        <span class="hero__subtitle">
+                            <span class="typewriter" id="typewriter"></span><span class="typewriter__cursor"></span>
+                        </span>
+                    </h1>
+
+                    <p class="hero__description">
+                        Estudante do 2º ano do Ensino Médio e em formação técnica, dedicado ao aprendizado constante e ao desenvolvimento profissional, sempre buscando evolução acadêmica e novos conhecimentos.
+                    </p>
+
+                    <div class="hero__cta">
+                        <a href="#projects" class="btn btn--primary" aria-label="Ir para seção de projetos">
+                            Ver Projetos
+                        </a>
+                        <a href="#contact" class="btn btn--secondary" aria-label="Ir para seção de contato">
+                            Contato
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Elemento visual - Imagem de perfil -->
+                <div class="hero__visual" aria-label="Imagem de perfil">
+                    <img src="/images/Assinatura.png" alt="Foto de perfil - Marcelo Kneip" class="hero__image" loading="lazy" />
+                </div>
+            </div>
+
+            <!-- Indicador de scroll -->
+            <div class="hero__scroll-indicator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ========================
+             SEÇÃO SOBRE
+             ======================== -->
+        <section class="about" id="about" aria-label="Seção sobre mim">
+            <div class="container">
+                <h2 class="section-title">Sobre Mim</h2>
+
+                <div class="about__content">
+                    <!-- Foto de perfil -->
+                    <div class="about__image-container">
+                        <img src="/images/Marcelo.png" alt="Foto de perfil - Marcelo Kneip" class="about__image" loading="lazy" />
+                    </div>
+
+                    <!-- Conteúdo de texto -->
+                    <div class="about__text">
+                        <p class="about__bio">
+                            Meu nome é Marcelo Kneip, tenho 16 anos e atualmente curso o 2º ano do Ensino Médio no SESI CE 240 Ferraz de Vasconcelos, onde estudo desde o Ensino Fundamental I. Neste ano, também ingressei no SENAI, buscando ampliar meus conhecimentos e desenvolver novas habilidades para minha formação profissional.
+                        </p>
+
+                        <p class="about__bio">
+                            Tenho o sonho de me tornar engenheiro químico e, para alcançar esse objetivo, procuro manter uma rotina baseada em dedicação, organização e aprendizado constante. Ainda não possuo experiência no mercado de trabalho, mas tenho grande interesse em aprender coisas novas, evoluir profissionalmente e adquirir experiências que contribuam para meu crescimento pessoal e acadêmico.
+                        </p>
+
+                        <!-- Skills com barras de progresso -->
+                        <div class="skills" id="skills">
+                            <div class="skill">
+                                <div class="skill__header">
+                                    <span class="skill__name">Levantamento de Requisitos</span>
+                                    <span class="skill__percentage">99%</span>
+                                </div>
+                                <div class="skill__bar">
+                                    <div class="skill__progress" style="width: 0%" data-target="99"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill">
+                                <div class="skill__header">
+                                    <span class="skill__name">Redes de Computadores</span>
+                                    <span class="skill__percentage">25%</span>
+                                </div>
+                                <div class="skill__bar">
+                                    <div class="skill__progress" style="width: 0%" data-target="25"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill">
+                                <div class="skill__header">
+                                    <span class="skill__name">Sistemas Operacionais</span>
+                                    <span class="skill__percentage">80%</span>
+                                </div>
+                                <div class="skill__bar">
+                                    <div class="skill__progress" style="width: 0%" data-target="80"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill">
+                                <div class="skill__header">
+                                    <span class="skill__name">Lógica de Programação</span>
+                                    <span class="skill__percentage">65%</span>
+                                </div>
+                                <div class="skill__bar">
+                                    <div class="skill__progress" style="width: 0%" data-target="65"></div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             SEÇÃO PROJETOS
+             ======================== -->
+        <section class="projects" id="projects" aria-label="Meus projetos">
+            <div class="container">
+                <h2 class="section-title">Experiências e Projetos</h2>
+
+                <!-- Grid de projetos -->
+                <div class="projects-grid">
+                    <!-- Projeto 1 -->
+                    <article class="project-card" data-category="frontend">
+                        <div class="project-card__image">
+                            <img src="/images/Torneio.jpg" alt="Banner do projeto Torneio Infantil" loading="lazy" />
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Torneio Infantil</h3>
+                            <p class="project-card__description">
+                                Um site moderno e responsivo para um torneio infantil, com informações sobre equipes, jogos e resultados. Desenvolvido para tornar o torneio mais tecnológico, organizado e interativo.
+                            </p>
+                            <div class="project-card__tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 2 -->
+                    <article class="project-card" data-category="web-design">
+                        <div class="project-card__image">
+                            <img src="/images/Quem me adota.jpg" alt="Visual do projeto Quem Me Adota" loading="lazy" />
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Quem me Adota</h3>
+                            <p class="project-card__description">
+                                Um site moderno e acessível desenvolvido para ajudar pessoas a encontrarem um animalzinho de sua preferência. A plataforma reúne fotos e informações para adoção de cães e gatos.
+                            </p>
+                            <div class="project-card__tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 3 -->
+                    <article class="project-card" data-category="frontend">
+                        <div class="project-card__image">
+                            <img src="/images/Acampa juntos.jpg" alt="Visual do projeto Acampa Juntos" loading="lazy" />
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Acampa juntos</h3>
+                            <p class="project-card__description">
+                                Um site moderno e responsivo criado para um acampamento adolescente com o objetivo de incentivar os jovens a se desconectarem das telas e viverem novas experiências ao ar livre.
+                            </p>
+                            <div class="project-card__tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Experiência adicional -->
+                    <article class="project-card" data-category="frontend">
+                        <div class="project-card__image">
+                            <img src="/images/SESI-BUILDERS-OBR.png" alt="Banner do projeto SESI Builders - Robótica" loading="lazy" />
+                        </div>
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">SESI Builders — Robótica</h3>
+                            <p class="project-card__description">
+                                Participação na equipe de robótica SESI Builders, desenvolvendo projetos com Arduino, sensores e componentes eletrônicos para desafios educacionais e atividades práticas.
+                            </p>
+                            <div class="project-card__tags">
+                                <span class="tag">Robótica</span>
+                                <span class="tag">Arduino</span>
+                                <span class="tag">Eletrônica</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             SEÇÃO FORMAÇÃO
+             ======================== -->
+        <section class="experience" id="formation" aria-label="Formação">
+            <div class="container">
+                <h2 class="section-title">Formação</h2>
+
+                <div class="timeline">
+                    <!-- Formação 1 -->
+                    <div class="timeline__item">
+                        <a class="timeline__marker" href="certificates/ensino-medio.txt" download="certificado-ensino-medio.pdf" aria-label="Baixar certificado Ensino Médio" title="Baixar certificado Ensino Médio">
+                            <span class="timeline__marker-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"/>
+                                    <path d="M8 11l4 4 4-4"/>
+                                    <path d="M5 19h14"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <div class="timeline__content">
+                            <h3 class="timeline__title">Ensino Médio</h3>
+                            <p class="timeline__company">SESI – 2º Ano do Ensino Médio</p>
+                            <p class="timeline__date">Em andamento</p>
+                            <p class="timeline__description">
+                                Cursando o 2º ano do Ensino Médio no SESI CE 240 Ferraz de Vasconcelos, com foco em formação acadêmica e desenvolvimento pessoal.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Formação 2 -->
+                    <div class="timeline__item">
+                        <a class="timeline__marker" href="certificates/curso-tecnico.txt" download="certificado-curso-tecnico.pdf" aria-label="Baixar certificado Curso Técnico" title="Baixar certificado Curso Técnico">
+                            <span class="timeline__marker-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"/>
+                                    <path d="M8 11l4 4 4-4"/>
+                                    <path d="M5 19h14"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <div class="timeline__content">
+                            <h3 class="timeline__title">Curso Técnico</h3>
+                            <p class="timeline__company">SENAI</p>
+                            <p class="timeline__date">Em andamento</p>
+                            <p class="timeline__description">
+                                Estudando no SENAI para ampliar conhecimentos técnicos em engenharia e tecnologias aplicadas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Formação 3 -->
+                    <div class="timeline__item">
+                        <a class="timeline__marker" href="certificates/operating-systems-basics.pdf" download="Operating-Systems-Basics.pdf" aria-label="Baixar certificado Operating Systems Basics" title="Baixar certificado Operating Systems Basics">
+                            <span class="timeline__marker-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"/>
+                                    <path d="M8 11l4 4 4-4"/>
+                                    <path d="M5 19h14"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <div class="timeline__content">
+                            <h3 class="timeline__title">Operating Systems Basics</h3>
+                            <p class="timeline__company">Cisco Networking Academy</p>
+                            <p class="timeline__date">Concluído</p>
+                            <p class="timeline__description">
+                                Certificado focado em fundamentos de sistemas operacionais, gerenciamento de arquivos e tarefas básicas de administração.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Formação 4 -->
+                    <div class="timeline__item">
+                        <a class="timeline__marker" href="certificates/seguranca-no-trabalho.pdf" download="Seguranca-no-Trabalho.pdf" aria-label="Baixar certificado Segurança no Trabalho" title="Baixar certificado Segurança no Trabalho">
+                            <span class="timeline__marker-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"/>
+                                    <path d="M8 11l4 4 4-4"/>
+                                    <path d="M5 19h14"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <div class="timeline__content">
+                            <h3 class="timeline__title">Segurança no Trabalho</h3>
+                            <p class="timeline__company">SENAI</p>
+                            <p class="timeline__date">Concluído</p>
+                            <p class="timeline__description">
+                                Certificado em normas de segurança, prevenção de riscos e boas práticas para ambientes de trabalho.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Formação 5 -->
+                    <div class="timeline__item">
+                        <a class="timeline__marker" href="certificates/ciclos-economia-circular.pdf" download="Ciclos-Economia-Circular.pdf" aria-label="Baixar certificado Economia Circular" title="Baixar certificado Economia Circular">
+                            <span class="timeline__marker-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"/>
+                                    <path d="M8 11l4 4 4-4"/>
+                                    <path d="M5 19h14"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <div class="timeline__content">
+                            <h3 class="timeline__title">Ciclos de Retorno para a Economia Circular</h3>
+                            <p class="timeline__company">SENAI</p>
+                            <p class="timeline__date">Concluído</p>
+                            <p class="timeline__description">
+                                Certificado sobre práticas de economia circular, reciclagem e sustentabilidade em cadeias de produção.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Formação 6 -->
+                    <div class="timeline__item">
+                        <a class="timeline__marker" href="certificates/descarbonizacao.pdf" download="Descarbonizacao.pdf" aria-label="Baixar certificado Descarbonização" title="Baixar certificado Descarbonização">
+                            <span class="timeline__marker-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"/>
+                                    <path d="M8 11l4 4 4-4"/>
+                                    <path d="M5 19h14"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <div class="timeline__content">
+                            <h3 class="timeline__title">Desvendando a Descarbonização</h3>
+                            <p class="timeline__company">SENAI</p>
+                            <p class="timeline__date">Concluído</p>
+                            <p class="timeline__description">
+                                Certificado em estratégias de redução de carbono, energias limpas e impactos ambientais na indústria.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Formação 7 -->
+                    <div class="timeline__item">
+                        <a class="timeline__marker" href="certificates/fundamentos-economia-circular.pdf" download="Fundamentos-Economia-Circular.pdf" aria-label="Baixar certificado Fundamentos Economia Circular" title="Baixar certificado Fundamentos Economia Circular">
+                            <span class="timeline__marker-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"/>
+                                    <path d="M8 11l4 4 4-4"/>
+                                    <path d="M5 19h14"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <div class="timeline__content">
+                            <h3 class="timeline__title">Fundamentos e Ações da Economia Circular</h3>
+                            <p class="timeline__company">SENAI</p>
+                            <p class="timeline__date">Concluído</p>
+                            <p class="timeline__description">
+                                Certificado em práticas sustentáveis e ações que promovem economia circular em empresas e comunidades.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Formação 8 -->
+                    <div class="timeline__item">
+                        <a class="timeline__marker" href="certificates/acelerando-economia-circular.pdf" download="Acelerando-Economia-Circular.pdf" aria-label="Baixar certificado Transição para Economia Circular" title="Baixar certificado Transição para Economia Circular">
+                            <span class="timeline__marker-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"/>
+                                    <path d="M8 11l4 4 4-4"/>
+                                    <path d="M5 19h14"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <div class="timeline__content">
+                            <h3 class="timeline__title">Acelerando a Transição para a Economia Circular</h3>
+                            <p class="timeline__company">SENAI</p>
+                            <p class="timeline__date">Concluído</p>
+                            <p class="timeline__description">
+                                Certificado sobre iniciativas, processos e práticas que fortalecem a transição para um modelo econômico mais circular.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             SEÇÃO OBJETIVOS
+             ======================== -->
+        <section class="goals" id="objectives" aria-label="Objetivos">
+            <div class="container">
+                <h2 class="section-title">Objetivos</h2>
+
+                <div class="projects-grid">
+                    <article class="objective-card">
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Formação Acadêmica e Técnica</h3>
+                            <p class="project-card__description">Busco concluir minha formação com dedicação, adquirindo conhecimentos que contribuam para meu crescimento pessoal e profissional.</p>
+                        </div>
+                    </article>
+
+                    <article class="objective-card">
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Desenvolvimento Pessoal e Profissional</h3>
+                            <p class="project-card__description">Pretendo desenvolver constantemente minhas habilidades, aprendendo com novas experiências, projetos e desafios.</p>
+                        </div>
+                    </article>
+
+                    <article class="objective-card">
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Engenharia Química</h3>
+                            <p class="project-card__description">Meu principal objetivo é atuar na área da engenharia química, desenvolvendo soluções inovadoras e sustentáveis para contribuir com o avanço da indústria e da sociedade.</p>
+                        </div>
+                    </article>
+
+                    <article class="objective-card">
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Crescimento e Experiência</h3>
+                            <p class="project-card__description">Desejo participar de projetos e atividades que me permitam adquirir experiência, ampliar meus conhecimentos e evoluir cada vez mais.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================
+             SEÇÃO CONTATO
+             ======================== -->
+        <section class="contact" id="contact" aria-label="Formulário de contato">
+            <div class="container">
+                <h2 class="section-title">Vamos Conversar?</h2>
+
+                <div class="contact__wrapper">
+                    <!-- Informações de contato -->
+                    <div class="contact__info">
+                        <div class="contact__item">
+                            <h3 class="contact__subtitle">Email</h3>
+                            <a href="mailto:kneipmarcelo@gmail.com" class="contact__link">
+                                kneipmarcelo@gmail.com
+                            </a>
+                        </div>
+
+                        <div class="contact__item">
+                            <h3 class="contact__subtitle">Localização</h3>
+                            <p class="contact__text">São Paulo, Brasil</p>
+                        </div>
+
+                        <div class="contact__item">
+                            <h3 class="contact__subtitle">Redes Sociais</h3>
+                            <div class="social-links">
+                                <a href="https://github.com/mkneipp" class="social-link" title="GitHub" rel="noopener noreferrer" aria-label="Visite meu GitHub">
+                                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                        <path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0z"/>
+                                    </svg>
+                                </a>
+
+                                <a href="https://www.linkedin.com/in/marcelo-kneip-420a73408/?skipRedirect=true" class="social-link" title="LinkedIn" rel="noopener noreferrer" aria-label="Visite meu LinkedIn">
+                                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.107-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                    </svg>
+                                </a>
+
+                                <a href="https://www.instagram.com/m.kneip_/" class="social-link" title="Instagram" rel="noopener noreferrer" aria-label="Visite meu Instagram">
+                                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulário de contato -->
+                    <form class="contact-form" id="contactForm" aria-label="Formulário de contato">
+                        <div class="form-group">
+                            <label for="formName" class="form-label">Nome</label>
+                            <input 
+                                type="text" 
+                                id="formName" 
+                                name="name" 
+                                class="form-input" 
+                                placeholder="Marcelo Kneip"
+                                required
+                                aria-required="true"
+                                aria-describedby="nameError"
+                            >
+                            <span class="form-error" id="nameError" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formEmail" class="form-label">Email</label>
+                            <input 
+                                type="email" 
+                                id="formEmail" 
+                                name="email" 
+                                class="form-input" 
+                                placeholder="seu@email.com"
+                                required
+                                aria-required="true"
+                                aria-describedby="emailError"
+                            >
+                            <span class="form-error" id="emailError" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formMessage" class="form-label">Mensagem</label>
+                            <textarea 
+                                id="formMessage" 
+                                name="message" 
+                                class="form-input form-textarea" 
+                                placeholder="Sua mensagem..."
+                                rows="5"
+                                required
+                                aria-required="true"
+                                aria-describedby="messageError"
+                            ></textarea>
+                            <span class="form-error" id="messageError" role="alert"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--full" aria-label="Enviar formulário de contato">
+                            Enviar Mensagem
+                        </button>
+
+                        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================
+         FOOTER
+         ======================== -->
+    <footer class="footer" aria-label="Rodapé do site">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__title">Portfólio</h3>
+                    <p class="footer__text">Desenvolvedor web apaixonado por criar experiências digitais. HTML, CSS e JavaScript puro.</p>
+                </div>
+
+                <div class="footer__section">
+                    <h3 class="footer__title">Links Rápidos</h3>
+                    <ul class="footer__links">
+                        <li><a href="#hero" class="footer__link">Início</a></li>
+                        <li><a href="#about" class="footer__link">Sobre</a></li>
+                        <li><a href="#projects" class="footer__link">Projetos</a></li>
+                        <li><a href="#contact" class="footer__link">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__section">
+                    <h3 class="footer__title">Contato</h3>
+                    <p class="footer__text">
+                        <a href="mailto:kneipmarcelo@gmail.com" class="footer__link">kneipmarcelo@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2024 Marcelo Kneip. Todos os direitos reservados.</p>
+                <button class="scroll-to-top" id="scrollToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
